@@ -104,7 +104,7 @@ aws sns subscribe \
     --notification-endpoint your@email.com
 ```
 
-# Create an AWS Budget
+# Create an AWS Budget with ```CLI```
 
 [aws budgets create-budget](https://docs.aws.amazon.com/cli/latest/reference/budgets/create-budget.html) (NOTE: On left hand side you will be able to see ```example``` menu item click on it and you will be able to see the example of that command)
 
@@ -126,4 +126,15 @@ aws budgets create-budget \
     --budget file://aws/json/budget.json \
     --notifications-with-subscribers file://aws/json/budget-notifications-with-subscribers.json
 ```
-    
+
+```NOTE:``` you can take the AccountID from your AWS account and our ```budget.json``` file is located in aws/json directory you can check and also for ```budget-notifications-with-subscribers.json```
+
+# Create an AWS Budget with AWS Console
+
+  * Go to ```AWS Budget``` dashboard and create a new aws budget
+
+  * For ```Budget Setup``` select ```Customized```
+
+  * For ```Budget Types``` select ```Cost Budget```
+
+  * Then click on ```Next button```

@@ -9,7 +9,7 @@
         },
         "Subscribers": [
             {
-                "Address": "example@example.com",
+                "Address": "example@example.com", // update this with your email address where email or alert will sent
                 "SubscriptionType": "EMAIL"
             }
         ]
