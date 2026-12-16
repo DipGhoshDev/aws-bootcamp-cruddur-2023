@@ -127,7 +127,7 @@ aws budgets create-budget \
     --notifications-with-subscribers file://aws/json/budget-notifications-with-subscribers.json
 ```
 
-```NOTE:``` you can take the AccountID from your AWS account and our ```budget.json``` file is located in aws/json directory you can check and also for ```budget-notifications-with-subscribers.json```
+```NOTE:``` you can take the AccountID from your AWS account and our ```budget.json``` file is located in aws/json directory you can check and also for ```budget-notifications-with-subscribers.json``` and after running this command if you go to AWS console in browser and go to ```AWS Budget``` dashboard and you will be able to see our budget is created according to our ```budget.json``` and ```budget-notifications-with-subscribers.json```
 
 # Create an AWS Budget with AWS Console
 
