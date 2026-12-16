@@ -70,3 +70,60 @@ You should see something like this:
     "Arn": "arn:aws:iam::655602346534:user/andrewcloudcamp"
 }
 ```
+
+## Enable Billing
+
+We need to turn on Billing Alerts to receive alerts...
+
+- In your Root Account, go to the [Billing Page](#).
+- Under `Billing Preferences`, choose `Receive Billing Alerts`.
+- Save Preferences.
+
+## Creating a Billing Alarm
+
+### Create SNS Topic
+
+- We need an SNS topic before we create an alarm.
+- The SNS topic is what will deliver us an alert when we get overbilled.
+- [aws sns create-topic](https://docs.aws.amazon.com/cli/latest/reference/sns/create-topic.html)
+
+We'll create an SNS Topic:
+
+```bash
+aws sns create-topic --name billing-alarm
+```
+
+This will return a TopicARN.
+
+We'll create a subscription using the TopicARN and our email:
+
+```bash
+aws sns subscribe \
+    --topic-arn TopicARN \
+    --protocol email \
+    --notification-endpoint your@email.com
+```
+
+# Create an AWS Budget
+
+[aws budgets create-budget](https://docs.aws.amazon.com/cli/latest/reference/budgets/create-budget.html) (NOTE: On left hand side you will be able to see ```example``` menu item click on it and you will be able to see the example of that command)
+
+### Get your AWS Account ID
+
+```bash
+aws sts get-caller-identity --query Account --output text
+```
+
+- Supply your AWS Account ID.
+- Update the JSON files.
+- This is another case with AWS CLI; it's much easier to use JSON files due to lots of nested JSON.
+
+Run the following command:
+
+```bash
+aws budgets create-budget \
+    --account-id AccountID \
+    --budget file://aws/json/budget.json \
+    --notifications-with-subscribers file://aws/json/budget-notifications-with-subscribers.json
+```
+    

@@ -1,0 +1,17 @@
+// This is copied from the (https://docs.aws.amazon.com/cli/latest/reference/budgets/create-budget.html) then click on Example on the left hand side menu item
+[
+    {
+        "Notification": {
+            "ComparisonOperator": "GREATER_THAN",
+            "NotificationType": "ACTUAL",
+            "Threshold": 80,
+            "ThresholdType": "PERCENTAGE"
+        },
+        "Subscribers": [
+            {
+                "Address": "example@example.com",
+                "SubscriptionType": "EMAIL"
+            }
+        ]
+    }
+]
