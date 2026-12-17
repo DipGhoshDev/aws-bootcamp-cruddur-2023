@@ -152,4 +152,4 @@ Check your email and confirm the subscription.
 aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.json
 ```
 
-```NOTE:``` In this file location we have ```alarm-config.json``` file where we have defined json data after that run this command after successfully run this command go to ```CloudWatch``` console and then click on ```alarms``` menu item on the left hand sidebar.
+```NOTE:``` In this file location we have ```alarm-config.json``` file where we have defined json data after that run this command after successfully run this command go to ```CloudWatch``` console and then click on ```alarms``` menu item on the left hand sidebar and you will be able to see the created alarms.
