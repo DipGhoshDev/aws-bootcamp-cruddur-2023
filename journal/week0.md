@@ -79,31 +79,6 @@ We need to turn on Billing Alerts to receive alerts...
 - Under `Billing Preferences`, choose `Receive Billing Alerts`.
 - Save Preferences.
 
-## Creating a Billing Alarm
-
-### Create SNS Topic
-
-- We need an SNS topic before we create an alarm.
-- The SNS topic is what will deliver us an alert when we get overbilled.
-- [aws sns create-topic](https://docs.aws.amazon.com/cli/latest/reference/sns/create-topic.html)
-
-We'll create an SNS Topic:
-
-```bash
-aws sns create-topic --name billing-alarm
-```
-
-This will return a TopicARN.
-
-We'll create a subscription using the TopicARN and our email:
-
-```bash
-aws sns subscribe \
-    --topic-arn TopicARN \
-    --protocol email \
-    --notification-endpoint your@email.com
-```
-
 # Create an AWS Budget with ```CLI```
 
 [aws budgets create-budget](https://docs.aws.amazon.com/cli/latest/reference/budgets/create-budget.html) (NOTE: On left hand side you will be able to see ```example``` menu item click on it and you will be able to see the example of that command)
@@ -138,3 +113,43 @@ aws budgets create-budget \
   * For ```Budget Types``` select ```Cost Budget```
 
   * Then click on ```Next button```
+
+# Creating a Billing Alarm
+
+### Create SNS Topic
+
+- We need an SNS topic before we create an alarm.
+- The SNS topic is what will deliver us an alert when we get overbilled.
+- [aws sns create-topic](https://docs.aws.amazon.com/cli/latest/reference/sns/create-topic.html)
+
+We'll create an SNS Topic:
+
+```bash
+aws sns create-topic --name billing-alarm
+```
+
+This will return a TopicARN.
+
+We'll create a subscription using the TopicARN and our email:
+
+```bash
+aws sns subscribe \
+    --topic-arn="Provide TopicARN" \
+    --protocol=email \
+    --notification-endpoint=your@email.com
+```
+
+Check your email and confirm the subscription.
+
+## Create Alarm
+
+- [aws cloudwatch put-metric-alarm](https://docs.aws.amazon.com/cli/latest/reference/cloudwatch/put-metric-alarm.html)
+- [Create an Alarm via AWS CLI](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html)
+- We need to update the configuration JSON script with the TopicARN we generated earlier.
+- We are using a JSON file because `--metrics` is required for expressions, so it's easier to use a JSON file.
+
+```bash
+aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.json
+```
+
+```NOTE:``` In this file location we have ```alarm-config.json``` file where we have defined json data after that run this command after successfully run this command go to ```CloudWatch``` console and then click on ```alarms``` menu item on the left hand sidebar.
