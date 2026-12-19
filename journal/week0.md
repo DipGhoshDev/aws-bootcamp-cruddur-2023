@@ -141,6 +141,12 @@ aws sns subscribe \
 
 Check your email and confirm the subscription.
 
+```NOTE:``` If you don't want to do this with ```CLI``` you can do this in AWS console go to ```AWS Billing``` console and on the left hand-side bar you will be able to see the ```billing preference``` menu item click on it and you will be able to see this kind of page
+
+![image](/Image/AWS-biling-preference.png)
+
+here as you can see which gmail we have provide here in the email our email will sent from the AWS and here as you can see we have select lot's of thing and this selected thing will be present with our sended email which email AWS will sent And from here you can click on ```Manage billing``` link which will redirect you to the AWS ```CloudWatch``` console or your can go AWS ```CloudWatch``` console and create alarm.
+
 ## Create Alarm
 
 - [aws cloudwatch put-metric-alarm](https://docs.aws.amazon.com/cli/latest/reference/cloudwatch/put-metric-alarm.html)
@@ -153,3 +159,13 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
 ```
 
 ```NOTE:``` In this file location we have ```alarm-config.json``` file where we have defined json data after that run this command after successfully run this command go to ```CloudWatch``` console and then click on ```alarms``` menu item on the left hand sidebar and you will be able to see the created alarms.
+
+# Important (summary)
+
+  * Bydefault ```IAM``` User will not be able to see the billing information if you provide IAM User to access Biling information so you need to provide access from the ```Root``` User.
+
+  * Go to ```AWS Billing``` console in web browser and in the left hand side bar you will be able to see the ```Free tier``` menu item click on it you will be able to monitor all services free tier range
+
+  * In AWS Free Tier we can create upto ```10``` ```CloudWatch``` alarm.
+
+  * Setup ```CloudWatch``` alarm for Biling you need to make sure you are in ```N Verginia``` region
