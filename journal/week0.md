@@ -160,6 +160,32 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
 
 ```NOTE:``` In this file location we have ```alarm-config.json``` file where we have defined json data after that run this command after successfully run this command go to ```CloudWatch``` console and then click on ```alarms``` menu item on the left hand sidebar and you will be able to see the created alarms.
 
+#### Create CloudWatch Alarm for Billing (Make sure you are in the N Verginia region):
+
+  * Go to AWS ```CloudWatch``` console and then click on the left hand side ```Alarms``` menu item then click on ```in alarm```
+
+  * After thant click on the ```Create Alarm``` button then click on ```select metric``` button and then under ```browse``` tab you will be able to see the ```biling``` click on it.
+
+  * After that click on ```total estimated charges```
+
+  * After that select the currency.
+
+  * After that click on ```select metric``` button on the buttom.
+
+  * After that provide any ```Metric Name``` whatever you want and then scroll down and provide any mount of money(Suppose you have provide 10 that's mean if AWS const is going over then 10 doller/taka AWS will sent you an alart). Then click on ```Next``` button
+
+  * After that for ```SNS topic``` section select ```Create new SNS topic``` and provide you email. in which email AWS ```CloudWatch``` will send you an alart message. Then click on ```Next``` button
+
+  * After that provide any alarm name what ever you want. Then click on ```Next``` button after that click on ```Create alarm``` button it will create our AWS ```CloudWatch``` alarm for billing.
+
+#### Create Budget:
+
+  * Go to ```AWS Billing``` console and on the left hand side menubar under ```cost management``` you will be able to see the ```budgets``` menu item click on it.
+
+  * After that click on ```Create budget``` button
+
+  * After that for ```Templates``` select ```Monthly cost budget``` then provide your budget name, budget amount and email address as well then scroll down and create the budget.
+
 # Important (summary)
 
   * Bydefault ```IAM``` User will not be able to see the billing information if you provide IAM User to access Biling information so you need to provide access from the ```Root``` User.
@@ -169,3 +195,5 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
   * In AWS Free Tier we can create upto ```10``` ```CloudWatch``` alarm.
 
   * Setup ```CloudWatch``` alarm for Biling you need to make sure you are in ```N Verginia``` region
+
+  * If you set Multiple budgets it may charge you. Do not set more then ```2``` budgets otherwise it will charge you.
