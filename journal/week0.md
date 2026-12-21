@@ -186,6 +186,18 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
 
   * After that for ```Templates``` select ```Monthly cost budget``` then provide your budget name, budget amount and email address as well then scroll down and create the budget.
 
+#### Cost Allocation  
+
+  * Go to ```AWS Billing``` console and on the left hand side menubar you will be able to see ```Cost allocation tags``` where you can see ```user created tags``` and ```AWS default tags``` list.
+
+  * If you want to create a tag then go to ```EC2``` console and then go to ```EC2``` instance list among them select any EC2 instance and it will show you a tab below ```tag```. Click on ```tag``` tab and then click on ```manage tag``` and from there you will be able to create a new tag. 
+
+  * Go to ```AWS Billing``` console and on the left hand side menubar you will be able to see ```Cost allocation tags``` where you can see ```user created tags``` and ```AWS default tags``` list. and activate all ```user created tags``` tags.
+
+#### Cost Explorer
+
+  * Go to ```AWS Billing``` console and on the left hand side menubar you will be able to see ```Cost explorer``` menu item click on it.
+
 # Important (summary)
 
   * Bydefault ```IAM``` User will not be able to see the billing information if you provide IAM User to access Biling information so you need to provide access from the ```Root``` User.
