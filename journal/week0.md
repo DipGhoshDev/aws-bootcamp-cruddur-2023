@@ -198,6 +198,24 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
 
   * Go to ```AWS Billing``` console and on the left hand side menubar you will be able to see ```Cost explorer``` menu item click on it.
 
+  * Then click on ```Launch Cost Explorer``` button and it will redirect you inside the Cost Explorer. After that click on ```Cost Explorer``` menu item on the left hand side and from there you will be able to see the cost and you will be able to filter the cost.(NOTE: This is Felpful for Finance team). After that click on ```Reports``` menu item you will be able to see the reports
+
+#### Creadit
+
+  * Go to ```AWS Billing``` console and on the left hand side menubar you will be able to see ```Creadits``` menu item click on it.
+
+  * Here you can see your creadits and you will be able to store a new ```Redeem Creadit``` for create a new voucher.
+
+#### Pricing
+
+  * Go to web-browser and search for (https://aws.amazon.com/ec2/pricing/on-demand/) and scroll down you will be able to filter and according to the filer it will show the cost of that EC2 instance like what it will charge hourly.
+
+  * OR if you go to the ```AWS Calculator``` console and set the same filter here and the AWS monthly cost will show less then your calculated amount according to the above way.
+
+#### Free Tier Details
+
+  * If you to with this link and scroll down a little bit you will be able to see the filter and through the filter you will be able to filter all free services and paid services and always free serveces and if you click any services from there it will show you indetails about that service how long it will provide free services and etc etc (https://aws.amazon.com/free/?p=ft&z=subnav&loc=2&refid=ft_ec2)
+
 # Important (summary)
 
   * Bydefault ```IAM``` User will not be able to see the billing information if you provide IAM User to access Biling information so you need to provide access from the ```Root``` User.
