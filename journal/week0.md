@@ -227,3 +227,31 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
   * Setup ```CloudWatch``` alarm for Biling you need to make sure you are in ```N Verginia``` region
 
   * If you set Multiple budgets it may charge you. Do not set more then ```2``` budgets otherwise it will charge you.
+
+# AWS Security
+
+#### What is Cloud Security ?
+
+  Cybersecurity that protects the data, applications, and services associated with Cloud environments from both external and internal security threats.
+
+#### Why care about Cloud Security ?
+
+  * Reducing impact of breach
+
+  * Protecting network, applications, services in cloud environments against malicious data theft
+
+  * Reducing the human error reponsible for data leaks
+
+#### Why Cloud Security requires practice ?
+
+  * Complexity
+
+  * Always chasing our tail with New Services announced through the year
+
+  * Bad Hackers are improving their game - AI etc why should
+
+## Best security practice
+
+  1. ```Add MFA(Multifactor Authentication) to Root User```
+
+  2. 
