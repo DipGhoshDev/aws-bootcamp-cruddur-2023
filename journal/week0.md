@@ -254,4 +254,12 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
 
   1. ```Add MFA(Multifactor Authentication) to Root User```
 
-  2. 
+  2. ```Create an Organization Unit```
+
+     ![image](/Image/AWS-organization.png)    
+
+    * Go to AWS console and search for ```AWS Organization``` service and go to it's dashboard
+
+    * After that click on ```AWS accounts``` menu item it will show the ```Organization``` list among this list select ```Root``` and then click on ```actions``` button then click on ```Create new``` and create an new ```organization``` with ```Name``` and ```Tag```.
+
+    ```NOTE:``` Suppose you have created multiple Organizations and inside each organization you have lots of users and if you want to move user from one Organization to another Organization you can do this easisy go inside that organization and then select user the click on actions button in there you will be able to see the move button click on that button and then select which organization you want to move this user And inside one Organization you can create a multiple organization that means you can create nested organization inside one Organization.
