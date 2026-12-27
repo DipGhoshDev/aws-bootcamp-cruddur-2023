@@ -262,4 +262,14 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
 
     * After that click on ```AWS accounts``` menu item it will show the ```Organization``` list among this list select ```Root``` and then click on ```actions``` button then click on ```Create new``` and create an new ```organization``` with ```Name``` and ```Tag```.
 
-    ```NOTE:``` Suppose you have created multiple Organizations and inside each organization you have lots of users and if you want to move user from one Organization to another Organization you can do this easisy go inside that organization and then select user the click on actions button in there you will be able to see the move button click on that button and then select which organization you want to move this user And inside one Organization you can create a multiple organization that means you can create nested organization inside one Organization.
+    ```NOTE:``` Suppose you have created multiple Organizations and inside each organization you have lots of users and if you want to move user from one Organization to another Organization you can do this easisy go inside that organization and then select user the click on actions button in there you will be able to see the move button click on that button and then select which organization you want to move this user And inside one Organization you can create a multiple organization that means you can create nested organization inside one Organization. Suppose we have create Organization ```Active Accounts``` and ```Standby Accounts``` and as you know in AWS account activation take time so you can keep the creating account into ```Standby Accounts``` Organization and when the account is ready to use you can move that users account to ```Active Accounts``` Organization.
+
+  3. Enable ```AWS Cloud Trail``` (it's like a auditing service)
+
+    * Go to AWS console and search ```CloudTrail``` service and go inside ```CloudTrail``` dashboard.
+
+    * Inside dashboard you will be able to see the event history. it will hold the event record what ever you will do in AWS it will hold the record. That's why it's called auditing service.
+
+    * If you want you can create a new ```trail``` so for that you just need to click on ```Create trail``` button and provide a trail name and also click on ```Enable for all account in my organization``` tickmark and also provide any S3 bucket arn in ```trail log bucket and folder``` input field and for ```AWS KMS Alias``` provide any name and if you want you can create tag(Good to use tag).
+
+    * Then click on ```Next``` button.
