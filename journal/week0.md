@@ -272,4 +272,4 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
 
     * If you want you can create a new ```trail``` so for that you just need to click on ```Create trail``` button and provide a trail name and also click on ```Enable for all account in my organization``` tickmark and also provide any S3 bucket arn in ```trail log bucket and folder``` input field and for ```AWS KMS Alias``` provide any name and if you want you can create tag(Good to use tag).
 
-    * Then click on ```Next``` button.
+    * Then click on ```Next``` button. after that select all ```Even type``` "Management Event", "Data Event" and "Insight Event" and scroll down you will be able to see the ```management event``` section all from this section after that scroll down a bit you will be able to see the ```Data Events``` section
