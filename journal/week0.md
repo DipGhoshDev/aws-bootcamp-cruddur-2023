@@ -285,4 +285,8 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
      ![image](../Image/AWS-IAM-tips.png)
 
    * ```From the Root user create an ```IAM``` user with permission to Create new ```IAM``` users from that ```IAM``` user. It a best security practice. Do not create an ```IAM``` users from the Root users again and again it's not a good security practice```
+
+  5. Create AWS ```IAM Roles```
+
+     ![image](/Image/AWS-IAM-Roles.png)
    
