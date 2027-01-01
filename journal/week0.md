@@ -258,18 +258,31 @@ aws cloudwatch put-metric-alarm --cli-input-json file:///aws/json/alarm-config.j
 
      ![image](/Image/AWS-organization.png)    
 
-    * Go to AWS console and search for ```AWS Organization``` service and go to it's dashboard
+   * Go to AWS console and search for ```AWS Organization``` service and go to it's dashboard
 
-    * After that click on ```AWS accounts``` menu item it will show the ```Organization``` list among this list select ```Root``` and then click on ```actions``` button then click on ```Create new``` and create an new ```organization``` with ```Name``` and ```Tag```.
+   * After that click on ```AWS accounts``` menu item it will show the ```Organization``` list among this list select ```Root``` and then click on ```actions``` button then click on ```Create new``` and create an new ```organization``` with ```Name``` and ```Tag```.
 
-    ```NOTE:``` Suppose you have created multiple Organizations and inside each organization you have lots of users and if you want to move user from one Organization to another Organization you can do this easisy go inside that organization and then select user the click on actions button in there you will be able to see the move button click on that button and then select which organization you want to move this user And inside one Organization you can create a multiple organization that means you can create nested organization inside one Organization. Suppose we have create Organization ```Active Accounts``` and ```Standby Accounts``` and as you know in AWS account activation take time so you can keep the creating account into ```Standby Accounts``` Organization and when the account is ready to use you can move that users account to ```Active Accounts``` Organization.
+   ```NOTE:``` Suppose you have created multiple Organizations and inside each organization you have lots of users and if you want to move user from one Organization to another Organization you can do this easisy go inside that organization and then select user the click on actions button in there you will be able to see the move button click on that button and then select which organization you want to move this user And inside one Organization you can create a multiple organization that means you can create nested organization inside one Organization. Suppose we have create Organization ```Active Accounts``` and ```Standby Accounts``` and as you know in AWS account activation take time so you can keep the creating account into ```Standby Accounts``` Organization and when the account is ready to use you can move that users account to ```Active Accounts``` Organization.
 
   3. Enable ```AWS Cloud Trail``` (it's like a auditing service)
 
-    * Go to AWS console and search ```CloudTrail``` service and go inside ```CloudTrail``` dashboard.
+   * Go to AWS console and search ```CloudTrail``` service and go inside ```CloudTrail``` dashboard.
 
-    * Inside dashboard you will be able to see the event history. it will hold the event record what ever you will do in AWS it will hold the record. That's why it's called auditing service.
+   * Inside dashboard you will be able to see the event history. it will hold the event record what ever you will do in AWS it will hold the record. That's why it's called auditing service.
 
-    * If you want you can create a new ```trail``` so for that you just need to click on ```Create trail``` button and provide a trail name and also click on ```Enable for all account in my organization``` tickmark and also provide any S3 bucket arn in ```trail log bucket and folder``` input field and for ```AWS KMS Alias``` provide any name and if you want you can create tag(Good to use tag).
+   * If you want you can create a new ```trail``` so for that you just need to click on ```Create trail``` button and provide a trail name and also click on ```Enable for all account in my organization``` tickmark and also provide any S3 bucket arn in ```trail log bucket and folder``` input field and for ```AWS KMS Alias``` provide any name and if you want you can create tag(Good to use tag).
 
-    * Then click on ```Next``` button. after that select all ```Even type``` "Management Event", "Data Event" and "Insight Event" and scroll down you will be able to see the ```management event``` section all from this section after that scroll down a bit you will be able to see the ```Data Events``` section
+   * Then click on ```Next``` button. after that select all ```Even type``` "Management Event", "Data Event" and "Insight Event" (if you enable "Data Event" and "Insight Event" it will charge you so only select the "Management Event") and scroll down you will be able to see the ```management event``` section all from this section after that scroll down a bit you will be able to see the ```Data Events``` section
+
+   * From the ```Data event```  section select ```S3``` for ```Data event type``` input
+
+   * Scroll down a bit you will be able to see ```Insights events``` section there will be two type of events ```API Call rate(if you enable or tick it will charge money)``` and it does basically suppose your API Rate Limit is one thousand per second and suppose our limit reach some how. If it's going over then one thousand per second it will send an alart.
+
+   * Then click on ```Next``` button and review all the things and Click on ```Create Trail``` button (it will cost you a little amount of money like few USD sent)
+
+  4. Create ```IAM``` Users
+
+     ![image](../Image/AWS-IAM-tips.png)
+
+   * ```From the Root user create an ```IAM``` user with permission to Create new ```IAM``` users from that ```IAM``` user. It a best security practice. Do not create an ```IAM``` users from the Root users again and again it's not a good security practice```
+   
